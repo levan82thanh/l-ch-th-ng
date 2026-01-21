@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Lịch ghi chép theo tháng</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+}
+h2 {
+  text-align: center;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #999;
+  padding: 6px;
+  text-align: center;
+}
+input {
+  width: 100%;
+  box-sizing: border-box;
+}
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 16px;
+}
+.total {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Lịch ghi chép theo tháng</h2>
+
+  <table>
+    <tr><th>Ngày</th><th>Số ghi</th></tr>
+
+    <!-- 31 ngày -->
+    <script>
+      for (let i = 1; i <= 31; i++) {
+        document.write(
+          `<tr>
+            <td>Ngày ${i}</td>
+            <td><input type="number" class="day"></td>
+          </tr>`
+        );
+      }
+    </script>
+  </table>
+
+  <button onclick="tinhTong()">Tính tổng tháng</button>
+  <div class="total" id="tong">Tổng tháng: 0</div>
+</div>
+
+<script>
+function tinhTong() {
+  let total = 0;
+  const inputs = document.querySelectorAll('.day');
+  inputs.forEach(i => {
+    if (i.value !== '') total += Number(i.value);
+  });
+  document.getElementById('tong').innerText = 'Tổng tháng: ' + total;
+}
+</script>
+
+</body>
+</html>
